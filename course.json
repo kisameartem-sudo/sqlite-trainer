@@ -1,0 +1,1671 @@
+{
+  "title": "SQLite на практике",
+  "modules": [
+    {
+      "number": 1,
+      "title": "Создание таблиц и связей",
+      "lessons": [
+        {
+          "number": 1,
+          "title": "Создаём первую таблицу",
+          "tasks": [
+            {
+              "id": "1.1",
+              "title": "Сезоны Формулы-1",
+              "subject": "Формула-1",
+              "statement": null,
+              "requirements": [
+                "Таблица seasons",
+                "season_id INTEGER PRIMARY KEY",
+                "year INTEGER NOT NULL UNIQUE"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "1.2",
+              "title": "Дома Вестероса",
+              "subject": "Игра престолов",
+              "statement": null,
+              "requirements": [
+                "Таблица houses",
+                "house_id INTEGER PRIMARY KEY",
+                "name TEXT NOT NULL UNIQUE",
+                "motto TEXT",
+                "region TEXT NOT NULL"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "1.3",
+              "title": "Предметы Minecraft",
+              "subject": "Minecraft",
+              "statement": null,
+              "requirements": [
+                "Таблица items",
+                "item_id INTEGER PRIMARY KEY",
+                "item_code TEXT NOT NULL UNIQUE",
+                "display_name TEXT NOT NULL",
+                "max_stack INTEGER NOT NULL DEFAULT 64"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Подбираем типы данных",
+          "tasks": [
+            {
+              "id": "2.1",
+              "title": "Места в Хоукинсе",
+              "subject": "Очень странные дела",
+              "statement": null,
+              "requirements": [
+                "Таблица locations",
+                "location_id INTEGER PRIMARY KEY",
+                "name TEXT NOT NULL UNIQUE",
+                "realm TEXT NOT NULL DEFAULT 'real'"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "2.2",
+              "title": "Гоночные трассы",
+              "subject": "Формула-1",
+              "statement": null,
+              "requirements": [
+                "Таблица circuits",
+                "circuit_id INTEGER PRIMARY KEY",
+                "name TEXT NOT NULL UNIQUE",
+                "country TEXT NOT NULL",
+                "length_m INTEGER NOT NULL"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "2.3",
+              "title": "Профили игроков Minecraft",
+              "subject": "Minecraft",
+              "statement": null,
+              "requirements": [
+                "Таблица players",
+                "player_id INTEGER PRIMARY KEY",
+                "nickname TEXT NOT NULL UNIQUE",
+                "created_on TEXT NOT NULL",
+                "is_active INTEGER NOT NULL DEFAULT 1"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Реализуем связи",
+          "tasks": [
+            {
+              "id": "3.1",
+              "title": "Гонщики и команды",
+              "subject": "Формула-1",
+              "statement": null,
+              "requirements": [
+                "Таблица drivers",
+                "driver_id INTEGER PRIMARY KEY",
+                "full_name TEXT NOT NULL",
+                "driver_number INTEGER NOT NULL UNIQUE",
+                "team_id INTEGER NOT NULL, внешний ключ на teams(team_id)"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "3.2",
+              "title": "Герои и дома",
+              "subject": "Игра престолов",
+              "statement": null,
+              "requirements": [
+                "Таблица characters",
+                "character_id INTEGER PRIMARY KEY",
+                "full_name TEXT NOT NULL",
+                "house_id INTEGER REFERENCES houses(house_id) ON DELETE SET NULL"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "3.3",
+              "title": "Ингредиенты рецептов",
+              "subject": "Minecraft",
+              "statement": null,
+              "requirements": [
+                "Таблица recipe_ingredients",
+                "recipe_id INTEGER NOT NULL",
+                "item_id INTEGER NOT NULL",
+                "quantity INTEGER NOT NULL",
+                "составной первичный ключ (recipe_id, item_id)",
+                "ссылки на recipes и items"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Ограничения целостности",
+      "lessons": [
+        {
+          "number": 4,
+          "title": "Проверяем и исправляем структуру данных",
+          "tasks": [
+            {
+              "id": "4.1",
+              "title": "Карточки эпизодов Очень странных дел",
+              "subject": "Очень странные дела",
+              "statement": "Создайте таблицу episodes с полями:\n\n- episode_id — целое число, первичный ключ;\n- title — текст, значение не может быть пустым;\n- season_num — целое число, значение не может быть пустым и обязательно больше 0;\n- episode_num — целое число, значение не может быть пустым и обязательно больше 0;\n- duration_min — целое число, значение не может быть пустым, продолжительность от 1 до 180 минут включительно, по умолчанию 45.",
+              "requirements": [],
+              "status": "ready",
+              "missing": [],
+              "completion_key": "SQL-041-8E42-2E24",
+              "setup": "",
+              "initial_tables": [],
+              "checker": "checkers/4.1.py"
+            },
+            {
+              "id": "4.2",
+              "title": "Ошибки в календаре гонок Формулы-1",
+              "subject": "Формула-1",
+              "statement": "В таблице races должны выполняться правила:\n\n- количество кругов laps строго положительное;\n- статус гонки status принимает значения \"scheduled\", \"completed\", \"cancelled\" и не может быть NULL.\n\nНапишите SQL-запрос, выводящий race_id и grand_prix всех гонок, нарушающих хотя бы одно из этих правил. Отсортируйте результат по race_id.",
+              "requirements": [],
+              "status": "ready",
+              "missing": [],
+              "completion_key": "SQL-042-F3BD-FAF0",
+              "setup": "CREATE TABLE races (\n    race_id INTEGER PRIMARY KEY,\n    grand_prix TEXT NOT NULL,\n    laps INTEGER,\n    status TEXT\n);\nINSERT INTO races (race_id, grand_prix, laps, status) VALUES\n    (1, 'Australian Grand Prix', 58, 'completed'),\n    (2, 'Bahrain Grand Prix', 0, 'scheduled'),\n    (3, 'Monaco Grand Prix', 78, 'finished'),\n    (4, 'British Grand Prix', 52, 'scheduled'),\n    (5, 'Italian Grand Prix', -3, NULL),\n    (6, 'Belgian Grand Prix', 44, 'cancelled'),\n    (7, 'Japanese Grand Prix', 53, 'completed'),\n    (8, 'Brazilian Grand Prix', NULL, 'scheduled');",
+              "initial_tables": [
+                {
+                  "columns": [
+                    "race_id",
+                    "grand_prix",
+                    "laps",
+                    "status"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "Australian Grand Prix",
+                      58,
+                      "completed"
+                    ],
+                    [
+                      2,
+                      "Bahrain Grand Prix",
+                      0,
+                      "scheduled"
+                    ],
+                    [
+                      3,
+                      "Monaco Grand Prix",
+                      78,
+                      "finished"
+                    ],
+                    [
+                      4,
+                      "British Grand Prix",
+                      52,
+                      "scheduled"
+                    ],
+                    [
+                      5,
+                      "Italian Grand Prix",
+                      -3,
+                      null
+                    ],
+                    [
+                      6,
+                      "Belgian Grand Prix",
+                      44,
+                      "cancelled"
+                    ],
+                    [
+                      7,
+                      "Japanese Grand Prix",
+                      53,
+                      "completed"
+                    ],
+                    [
+                      8,
+                      "Brazilian Grand Prix",
+                      null,
+                      "scheduled"
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "races",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "race_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        1
+                      ],
+                      [
+                        1,
+                        "grand_prix",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ],
+                      [
+                        2,
+                        "laps",
+                        "INTEGER",
+                        0,
+                        null,
+                        0
+                      ],
+                      [
+                        3,
+                        "status",
+                        "TEXT",
+                        0,
+                        null,
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": []
+                }
+              ],
+              "checker": "checkers/4.2.py"
+            },
+            {
+              "id": "4.3",
+              "title": "Minecraft: исправляем ошибки в инвентаре",
+              "subject": "Minecraft",
+              "statement": "### Minecraft: исправляем ошибки в инвентаре\n\nВ базе данных Minecraft хранятся сведения об игроках, предметах и их количестве в инвентарях.\n\nСейчас для хранения инвентарей используется таблица `inventories_draft`. Однако в её структуре отсутствуют необходимые ограничения целостности.\n\nВ результате в таблице встречаются следующие ошибки:\n\n| player_id | item_id | quantity | Проблема |\n|---|---|---|---|\n| 1 | 1 | 10 | Корректная запись |\n| 1 | 1 | 4 | Повторяется пара игрок — предмет |\n| 2 | 2 | 0 | Недопустимое количество |\n| 99 | 2 | 3 | Игрок не существует |\n| 2 | 999 | 5 | Предмет не существует |\n\nВ базе также существуют таблицы `players` с первичным ключом `player_id` и `items` с первичным ключом `item_id`.\n\n**Задание**\n\nСоздайте новую таблицу `inventories`, в которой будут предусмотрены все необходимые ограничения:\n\n1. `player_id` — целое число, обязательное поле, внешний ключ на `players(player_id)`.\n2. `item_id` — целое число, обязательное поле, внешний ключ на `items(item_id)`.\n3. `quantity` — целое число, обязательное поле, по умолчанию равное `1`. Допустимые значения — от `1` до `64` включительно.\n4. Пара `(player_id, item_id)` должна образовывать составной первичный ключ, чтобы один предмет не дублировался в инвентаре одного игрока.\n5. При удалении игрока все его записи в инвентаре должны автоматически удаляться.\n6. Удалять предмет из справочника `items` нельзя, если он присутствует хотя бы в одном инвентаре.\n\n**Что необходимо отправить:** одну SQL-команду `CREATE TABLE inventories`, обеспечивающую выполнение перечисленных требований.\n\nПереносить данные из `inventories_draft` не нужно. Проверяющая система самостоятельно проверит новую таблицу на корректных и ошибочных операциях.",
+              "requirements": [],
+              "status": "ready",
+              "missing": [],
+              "completion_key": "SQL-043-2584-DD69",
+              "setup": "\nCREATE TABLE players (\n    player_id INTEGER PRIMARY KEY,\n    nickname TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE items (\n    item_id INTEGER PRIMARY KEY,\n    item_code TEXT NOT NULL UNIQUE,\n    display_name TEXT NOT NULL,\n    max_stack INTEGER NOT NULL DEFAULT 64\n);\n\nCREATE TABLE inventories_draft (\n    player_id INTEGER,\n    item_id INTEGER,\n    quantity INTEGER DEFAULT 1\n);\n\nINSERT INTO players VALUES\n    (1, 'Steve'), (2, 'Alex'), (3, 'Robin');\n\nINSERT INTO items VALUES\n    (1, 'stone', 'Stone', 64),\n    (2, 'stick', 'Stick', 64),\n    (3, 'diamond', 'Diamond', 64);\n\nINSERT INTO inventories_draft VALUES\n    (1, 1, 10),\n    (1, 1, 4),\n    (2, 2, 0),\n    (99, 2, 3),\n    (2, 999, 5);\n",
+              "initial_tables": [
+                {
+                  "columns": [
+                    "player_id",
+                    "item_id",
+                    "quantity"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      1,
+                      10
+                    ],
+                    [
+                      1,
+                      1,
+                      4
+                    ],
+                    [
+                      2,
+                      2,
+                      0
+                    ],
+                    [
+                      99,
+                      2,
+                      3
+                    ],
+                    [
+                      2,
+                      999,
+                      5
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "inventories_draft",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "player_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        0
+                      ],
+                      [
+                        1,
+                        "item_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        0
+                      ],
+                      [
+                        2,
+                        "quantity",
+                        "INTEGER",
+                        0,
+                        "1",
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": []
+                },
+                {
+                  "columns": [
+                    "item_id",
+                    "item_code",
+                    "display_name",
+                    "max_stack"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "stone",
+                      "Stone",
+                      64
+                    ],
+                    [
+                      2,
+                      "stick",
+                      "Stick",
+                      64
+                    ],
+                    [
+                      3,
+                      "diamond",
+                      "Diamond",
+                      64
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "items",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "item_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        1
+                      ],
+                      [
+                        1,
+                        "item_code",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ],
+                      [
+                        2,
+                        "display_name",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ],
+                      [
+                        3,
+                        "max_stack",
+                        "INTEGER",
+                        1,
+                        "64",
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": []
+                },
+                {
+                  "columns": [
+                    "player_id",
+                    "nickname"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "Steve"
+                    ],
+                    [
+                      2,
+                      "Alex"
+                    ],
+                    [
+                      3,
+                      "Robin"
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "players",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "player_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        1
+                      ],
+                      [
+                        1,
+                        "nickname",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": []
+                }
+              ],
+              "checker": "checkers/4.3.py"
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Уникальность и допустимые значения",
+          "tasks": [
+            {
+              "id": "5.1",
+              "title": "Формула-1: квалификация без дубликатов",
+              "subject": "Формула-1",
+              "statement": null,
+              "requirements": [
+                "Таблица qualifying_results с полями race_id, driver_id, position",
+                "PRIMARY KEY(race_id, driver_id)",
+                "UNIQUE(race_id, position)",
+                "CHECK(position > 0)",
+                "внешние ключи qualifying_results.race_id → races.race_id и driver_id → drivers.driver_id"
+              ],
+              "status": "partial",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker",
+                "statement.text"
+              ]
+            },
+            {
+              "id": "5.2",
+              "title": "Очень странные дела — оценки эпизодов",
+              "subject": "Очень странные дела",
+              "statement": "В базе данных сериала «Очень странные дела» хранится информация об эпизодах. Теперь необходимо добавить возможность оценивать их.\n\nВ базе уже существует таблица `episodes` с первичным ключом `episode_id`.\n\n**Задание**\n\nСоздайте таблицу `episode_ratings`, содержащую следующие поля:\n\n- `episode_id` — целое число, первичный ключ. Одновременно является внешним ключом на `episodes(episode_id)`.\n- `stars` — целое число, обязательное поле. Оценка должна находиться в диапазоне от 1 до 5 включительно.\n- `votes` — целое число, обязательное поле. По умолчанию равно 0. Количество голосов не может быть отрицательным.\n\n**Дополнительные требования**\n\n1. Для одного эпизода может существовать только одна запись с агрегированной оценкой.\n2. Нельзя добавить оценку для несуществующего эпизода.\n3. При удалении эпизода соответствующая оценка должна удаляться автоматически с помощью `ON DELETE CASCADE`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE episode_ratings`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "5.3",
+              "title": "Minecraft — ресурсы на карте",
+              "subject": "Minecraft",
+              "statement": "В мире Minecraft ресурсы встречаются в разных биомах и имеют различную редкость. Для их учёта необходимо создать отдельную таблицу.\n\nВ базе уже существует таблица `items` со справочником предметов. Первичный ключ — `item_id`.\n\n**Задание**\n\nСоздайте таблицу `resource_nodes` со следующими полями:\n\n- `node_id` — целое число, первичный ключ.\n- `item_id` — целое число, обязательное поле. Внешний ключ на `items(item_id)`.\n- `biome` — текст, обязательное поле. Название биома, в котором находится ресурс.\n- `available_qty` — целое число, обязательное поле. По умолчанию 0. Количество ресурса не может быть отрицательным.\n- `rarity` — текст, обязательное поле. Допустимые значения: `common`, `uncommon`, `rare`.\n\n**Требования к целостности**\n\nНельзя зарегистрировать ресурс, которого нет в справочнике предметов. Запасы не могут быть отрицательными. Неизвестные категории редкости должны отклоняться.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE resource_nodes` с необходимыми ограничениями.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Поведение внешних ключей",
+          "tasks": [
+            {
+              "id": "6.1",
+              "title": "Очень странные дела — появления персонажей",
+              "subject": "Очень странные дела",
+              "statement": "В сериале «Очень странные дела» один персонаж может появляться в нескольких эпизодах, а в каждом эпизоде может участвовать несколько персонажей.\n\nВ базе существуют таблицы:\n\n- `characters` — персонажи, первичный ключ `character_id`;\n- `episodes` — эпизоды, первичный ключ `episode_id`.\n\n**Задание**\n\nСоздайте таблицу `appearances`, которая будет хранить сведения о появлении персонажей в эпизодах.\n\nТребования:\n\n1. `character_id` — обязательное целое число, внешний ключ на `characters(character_id)`.\n2. `episode_id` — обязательное целое число, внешний ключ на `episodes(episode_id)`.\n3. Пара `(character_id, episode_id)` должна образовывать составной первичный ключ.\n4. `role` — текстовое обязательное поле, принимающее только значения `main` и `supporting`.\n5. Значение `role` по умолчанию — `supporting`.\n6. При удалении персонажа все сведения о его появлениях удаляются автоматически.\n7. При удалении эпизода все связанные с ним появления также удаляются автоматически.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE appearances`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "6.2",
+              "title": "Игра престолов — союзы домов и персонажей",
+              "subject": "Игра престолов",
+              "statement": "В Вестеросе персонажи могут заключать союзы с великими домами. Один персонаж может сотрудничать с несколькими домами, а один дом — иметь нескольких союзников.\n\nВ базе существуют таблицы `characters` и `houses`.\n\n**Задание**\n\nСоздайте таблицу `alliances` для учёта союзов.\n\nПоля:\n\n- `character_id` — обязательное целое число, внешний ключ на `characters(character_id)`.\n- `house_id` — обязательное целое число, внешний ключ на `houses(house_id)`.\n- `joined_year` — обязательное целое число, год заключения союза.\n\n**Требования**\n\n1. Пара `(character_id, house_id)` образует составной первичный ключ.\n2. Один и тот же персонаж не может дважды заключить союз с одним домом в рамках этой учебной модели.\n3. При удалении персонажа связанные с ним союзы удаляются автоматически (`ON DELETE CASCADE`).\n4. Удаление дома запрещается, если с ним связаны записи о союзах (`ON DELETE RESTRICT`).\n\n**Что отправить:** одну SQL-команду `CREATE TABLE alliances`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "6.3",
+              "title": "Minecraft — торговля между игроками",
+              "subject": "Minecraft",
+              "statement": "Игроки Minecraft могут обмениваться предметами. Чтобы хранить историю сделок, необходимо создать таблицу торговых операций.\n\nВ базе уже есть таблицы `players` и `items`.\n\n**Задание**\n\nСоздайте таблицу `player_trades` со следующими полями:\n\n- `trade_id` — целое число, первичный ключ.\n- `seller_id` — обязательное целое число, идентификатор продавца.\n- `buyer_id` — обязательное целое число, идентификатор покупателя.\n- `item_id` — обязательное целое число, идентификатор предмета.\n- `quantity` — обязательное целое число, количество переданных предметов.\n\n**Ограничения**\n\n1. `seller_id` и `buyer_id` должны ссылаться на существующие записи таблицы `players`.\n2. `item_id` должен ссылаться на существующий предмет в таблице `items`.\n3. Игрок не может продавать предмет самому себе.\n4. Количество передаваемых предметов должно быть строго положительным.\n\nДля последних двух правил используйте `CHECK`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE player_trades`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Управление данными",
+      "lessons": [
+        {
+          "number": 7,
+          "title": "Добавляем новые записи",
+          "tasks": [
+            {
+              "id": "7.1",
+              "title": "Формула-1 — добавляем команды",
+              "subject": "Формула-1",
+              "statement": "Организаторы гоночного чемпионата готовят базу данных для нового сезона Формулы-1.\n\nВ базе уже создана таблица `teams`:\n\n| Поле | Описание |\n|---|---|\n| `team_id` | Целое число, первичный ключ |\n| `name` | Название команды, обязательное текстовое поле |\n| `base_country` | Страна базирования, обязательное текстовое поле |\n\nСейчас таблица пуста.\n\n**Задание**\n\nДобавьте в таблицу следующие команды:\n\n| team_id | name | base_country |\n|---|---|---|\n| 1 | Ferrari | Италия |\n| 2 | McLaren | Великобритания |\n| 3 | Mercedes | Великобритания |\n\nВсе три записи необходимо добавить **одной командой `INSERT`** с несколькими наборами значений.\n\n**Что отправить:** SQL-команду добавления трёх команд.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "7.2",
+              "title": "Добавление нового дома и новых героев",
+              "subject": "Игра престолов",
+              "statement": "**Добавление нового дома и новых героев**\n\nВ базе уже существуют таблицы:\n\n- `houses(house_id, name, motto, region)` — дома.\n- `characters(character_id, full_name, house_id)` — персонажи.\n\nСначала добавьте в таблицу `houses` новый дом:\n\n| house_id | name | motto | region |\n|---|---|---|---|\n| 5 | Тиррелы | Вырастая - крепнем | Простор |\n\nЗатем в таблицу `characters` новых персонажей:\n\n| character_id | full_name | house_id |\n|---|---|---|\n| 7 | Маргери Тиррел | 5 |\n| 8 | Бриенна Тарт | NULL |\n\nСначала добавьте дом, затем персонажей. Обе записи персонажей добавьте одной многострочной командой.",
+              "requirements": [],
+              "status": "ready",
+              "missing": [],
+              "completion_key": "SQL-072-6255-4518",
+              "setup": "PRAGMA foreign_keys=OFF;\n\nBEGIN TRANSACTION;\nCREATE TABLE characters (\n    character_id INTEGER PRIMARY KEY,\n    full_name TEXT NOT NULL,\n    house_id INTEGER REFERENCES houses(house_id) ON DELETE SET NULL\n);\nINSERT INTO \"characters\" VALUES(1,'Арья Старк',1);\nINSERT INTO \"characters\" VALUES(2,'Санса Старк',1);\nINSERT INTO \"characters\" VALUES(3,'Тирион Ланнистер',2);\nINSERT INTO \"characters\" VALUES(4,'Дейенерис Таргариен',3);\nINSERT INTO \"characters\" VALUES(5,'Джон Сноу',NULL);\nINSERT INTO \"characters\" VALUES(6,'Теон Грейджой',4);\nCREATE TABLE houses (\n    house_id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL UNIQUE,\n    motto TEXT,\n    region TEXT NOT NULL\n);\nINSERT INTO \"houses\" VALUES(1,'Старки','Зима близко','Север');\nINSERT INTO \"houses\" VALUES(2,'Ланнистеры','Услышь мой рёв','Западные земли');\nINSERT INTO \"houses\" VALUES(3,'Таргариены','Пламя и кровь','Драконий Камень');\nINSERT INTO \"houses\" VALUES(4,'Грейджои','Мы не сеем','Железные острова');\nCOMMIT;\nPRAGMA foreign_keys=ON;",
+              "initial_tables": [
+                {
+                  "columns": [
+                    "character_id",
+                    "full_name",
+                    "house_id"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "Арья Старк",
+                      1
+                    ],
+                    [
+                      2,
+                      "Санса Старк",
+                      1
+                    ],
+                    [
+                      3,
+                      "Тирион Ланнистер",
+                      2
+                    ],
+                    [
+                      4,
+                      "Дейенерис Таргариен",
+                      3
+                    ],
+                    [
+                      5,
+                      "Джон Сноу",
+                      null
+                    ],
+                    [
+                      6,
+                      "Теон Грейджой",
+                      4
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "characters",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "character_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        1
+                      ],
+                      [
+                        1,
+                        "full_name",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ],
+                      [
+                        2,
+                        "house_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": [
+                    {
+                      "column": "house_id",
+                      "table": "houses",
+                      "target": "house_id",
+                      "target_pk": 1,
+                      "on_delete": "SET NULL"
+                    }
+                  ]
+                },
+                {
+                  "columns": [
+                    "house_id",
+                    "name",
+                    "motto",
+                    "region"
+                  ],
+                  "rows": [
+                    [
+                      1,
+                      "Старки",
+                      "Зима близко",
+                      "Север"
+                    ],
+                    [
+                      2,
+                      "Ланнистеры",
+                      "Услышь мой рёв",
+                      "Западные земли"
+                    ],
+                    [
+                      3,
+                      "Таргариены",
+                      "Пламя и кровь",
+                      "Драконий Камень"
+                    ],
+                    [
+                      4,
+                      "Грейджои",
+                      "Мы не сеем",
+                      "Железные острова"
+                    ]
+                  ],
+                  "truncated": false,
+                  "name": "houses",
+                  "schema": {
+                    "columns": [
+                      "cid",
+                      "name",
+                      "type",
+                      "notnull",
+                      "dflt_value",
+                      "pk"
+                    ],
+                    "rows": [
+                      [
+                        0,
+                        "house_id",
+                        "INTEGER",
+                        0,
+                        null,
+                        1
+                      ],
+                      [
+                        1,
+                        "name",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ],
+                      [
+                        2,
+                        "motto",
+                        "TEXT",
+                        0,
+                        null,
+                        0
+                      ],
+                      [
+                        3,
+                        "region",
+                        "TEXT",
+                        1,
+                        null,
+                        0
+                      ]
+                    ],
+                    "truncated": false
+                  },
+                  "foreign_keys": []
+                }
+              ],
+              "checker": "checkers/7.2.py"
+            },
+            {
+              "id": "7.3",
+              "title": "Minecraft — пополняем каталог предметов",
+              "subject": "Minecraft",
+              "statement": "В базе Minecraft существует таблица `items`, содержащая справочник доступных предметов.\n\nЕё столбцы:\n\n- `item_id` — уникальный идентификатор предмета;\n- `item_code` — уникальный текстовый код;\n- `display_name` — отображаемое название;\n- `max_stack` — максимальное количество предметов в одной стопке.\n\n**Задание**\n\nДобавьте три новых предмета:\n\n| item_id | item_code | display_name | max_stack |\n|---|---|---|---|\n| 8 | redstone | Редстоун | 64 |\n| 9 | iron_pickaxe | Железная кирка | 1 |\n| 10 | diamond | Алмаз | 64 |\n\n**Требования**\n\nИспользуйте одну команду `INSERT` для добавления всех трёх записей. Укажите названия столбцов явно. Не изменяйте существующие предметы.\n\n**Что отправить:** одну многострочную SQL-команду `INSERT`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Обновляем существующие данные",
+          "tasks": [
+            {
+              "id": "8.1",
+              "title": "Формула-1 — исправляем страну базирования",
+              "subject": "Формула-1",
+              "statement": "В справочнике команд Формулы-1 обнаружена неточность.\n\nВ таблице `teams` находится команда Williams со следующими данными:\n\n| team_id | name | base_country |\n|---|---|---|\n| 4 | Williams | Великобритания |\n\nПо новым требованиям справочника страна базирования этой команды должна храниться в виде `Соединённое Королевство`.\n\n**Задание**\n\nНапишите SQL-команду, которая изменит значение `base_country` для команды с идентификатором `4`.\n\n**Требования**\n\n1. Используйте `UPDATE`.\n2. Измените только столбец `base_country`.\n3. Все остальные команды и столбцы должны остаться без изменений.\n\n**Что отправить:** одну SQL-команду `UPDATE`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "8.2",
+              "title": "Очень странные дела — возвращение Уилла Байерса",
+              "subject": "Очень странные дела",
+              "statement": "В учебной базе сериала «Очень странные дела» хранятся сведения о персонажах и их текущем статусе.\n\nТаблица `characters` содержит столбцы:\n\n- `character_id` — идентификатор персонажа;\n- `full_name` — имя;\n- `hometown` — родной город;\n- `status` — текущий статус.\n\nСтатус может принимать значения `active`, `missing`, `injured`.\n\nПо условному сценарию Уилл Байерс вернулся домой.\n\nЕго текущая запись:\n\n| character_id | full_name | status |\n|---|---|---|\n| 6 | Уилл Байерс | missing |\n\n**Задание**\n\nИзмените статус персонажа с идентификатором `6` на `active`.\n\nНе изменяйте другие сведения о нём или других персонажах.\n\n**Что отправить:** одну SQL-команду `UPDATE`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "8.3",
+              "title": "Minecraft — добываем дополнительные палки",
+              "subject": "Minecraft",
+              "statement": "В базе Minecraft хранится информация об игроках, предметах и инвентарях.\n\nСуществуют таблицы:\n\n- `players` — игроки;\n- `items` — предметы;\n- `inventories` — количество предметов у каждого игрока.\n\nВ таблице `inventories` пара `(player_id, item_id)` является составным первичным ключом.\n\nИгрок Steve (`player_id = 1`) добыл ещё пять палок (`item_id = 2`).\n\nСейчас в его инвентаре находится 7 палок.\n\n**Задание**\n\nУвеличьте количество палок у Steve на 5.\n\n**Требования**\n\n1. Используйте `UPDATE`.\n2. Новое количество должно вычисляться на основе текущего значения `quantity`.\n3. Не устанавливайте итоговое число 12 напрямую.\n4. Измените только запись с `player_id = 1` и `item_id = 2`.\n5. Остальные записи инвентаря должны сохраниться без изменений.\n\n**Что отправить:** одну SQL-команду `UPDATE`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Удаляем записи и обрабатываем конфликты",
+          "tasks": [
+            {
+              "id": "9.1",
+              "title": "Игра престолов — отменяем союз",
+              "subject": "Игра престолов",
+              "statement": "В базе Вестероса хранится история союзов между персонажами и великими домами.\n\nТаблица `alliances` содержит:\n\n- `character_id` — идентификатор персонажа;\n- `house_id` — идентификатор дома;\n- `joined_year` — год заключения союза.\n\nПара `(character_id, house_id)` образует составной первичный ключ.\n\nПо новому учебному сценарию необходимо отменить союз Теона Грейджоя (`character_id = 6`) с домом Грейджоев (`house_id = 4`).\n\n**Задание**\n\nУдалите соответствующую запись из таблицы `alliances`.\n\n**Требования**\n\n1. Используйте `DELETE`.\n2. Удалите только связь `(6, 4)`.\n3. Не удаляйте самого персонажа из `characters`.\n4. Не удаляйте дом из `houses`.\n5. Сохраните остальные записи о союзах.\n\n**Что отправить:** одну SQL-команду `DELETE`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "9.2",
+              "title": "Minecraft — добавляем предметы без дублирования слота",
+              "subject": "Minecraft",
+              "statement": "В Minecraft каждый предмет в инвентаре игрока хранится отдельной записью таблицы `inventories`.\n\nСоставной первичный ключ `(player_id, item_id)` гарантирует, что один предмет не будет повторяться в нескольких строках инвентаря одного игрока.\n\nИгрок Steve (`player_id = 1`) получил ещё 5 палок (`item_id = 2`).\n\nВ текущей базе у него уже есть 7 палок.\n\n**Задание**\n\nНапишите SQL-команду, которая добавляет 5 палок в инвентарь Steve по следующим правилам:\n\n1. Если запись `(player_id = 1, item_id = 2)` уже существует, значение `quantity` увеличивается на 5.\n2. Если такой записи ещё нет, создаётся новая строка с `quantity = 5`.\n3. При этом не должно возникать дубликатов пары «игрок — предмет».\n\n**Требования**\n\nИспользуйте одну команду `INSERT ... ON CONFLICT ... DO UPDATE` (SQLite UPSERT).\n\nИтоговое значение `quantity` нельзя записывать готовой константой — необходимо прибавлять поступившее количество к существующему.\n\n**Что отправить:** одну SQL-команду UPSERT.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "9.3",
+              "title": "Формула-1 — перевод гонщика в другую команду",
+              "subject": "Формула-1",
+              "statement": "В базе Формулы-1 хранятся гонщики и их текущие команды.\n\nСуществует таблица `drivers` со столбцами:\n\n- `driver_id` — первичный ключ;\n- `full_name` — имя гонщика;\n- `driver_number` — гоночный номер;\n- `team_id` — внешний ключ на таблицу `teams`.\n\nПо учебному сценарию Джордж Расселл должен перейти в команду с идентификатором `4`.\n\nЕго данные:\n\n| Поле | Значение |\n|---|---|\n| driver_id | 5 |\n| full_name | Джордж Расселл |\n| driver_number | 63 |\n| Новый team_id | 4 |\n\n**Задание**\n\nРеализуйте добавление или обновление гонщика с помощью SQLite UPSERT.\n\n**Требования**\n\n1. Если гонщика с идентификатором `5` ещё нет, он должен быть добавлен с указанными данными.\n2. Если гонщик уже существует, необходимо изменить только `team_id` на `4`.\n3. При обновлении существующей записи `full_name` и `driver_number` должны остаться неизменными.\n4. Используйте конфликт по первичному ключу `driver_id`.\n\n**Что отправить:** одну команду `INSERT ... ON CONFLICT ... DO UPDATE`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Комплексная разработка БД",
+      "lessons": [
+        {
+          "number": 10,
+          "title": "Проектируем ограничения",
+          "tasks": [
+            {
+              "id": "10.1",
+              "title": "Формула-1 — результаты гонок",
+              "subject": "Формула-1",
+              "statement": "После проведения гонки Формулы-1 необходимо сохранить результаты участников: занятые позиции и набранные очки.\n\nВ базе уже существуют таблицы `races` и `drivers`, содержащие сведения о гонках и гонщиках.\n\n**Задание**\n\nСоздайте таблицу `race_results` для хранения результатов гонок.\n\nНеобходимые поля:\n\n- `race_id` — целое число, обязательное поле, внешний ключ на `races(race_id)`.\n- `driver_id` — целое число, обязательное поле, внешний ключ на `drivers(driver_id)`.\n- `position` — целое число, обязательное поле. Занятая позиция должна быть больше 0.\n- `points` — целое число, обязательное поле. Количество очков не может быть отрицательным, по умолчанию равно 0.\n\n**Требования к ограничениям**\n\n1. Пара `(race_id, driver_id)` должна быть составным первичным ключом.\n2. Один гонщик не может иметь два результата в рамках одной гонки.\n3. Два гонщика не могут занять одинаковую позицию в одной гонке. Для этого используйте составное ограничение `UNIQUE(race_id, position)`.\n4. При удалении гонки связанные результаты должны удаляться автоматически (`ON DELETE CASCADE`).\n5. Результаты могут ссылаться только на существующих гонщиков и гонки.\n6. Ограничения для позиции и очков реализуйте с помощью `CHECK`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE race_results`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "10.2",
+              "title": "Очень странные дела — журнал расследований",
+              "subject": "Очень странные дела",
+              "statement": "В Хоукинсе регулярно происходят необычные события. Чтобы вести учёт расследований, необходимо создать специальную таблицу.\n\nВ базе существует таблица `locations` с информацией о местах города. Первичный ключ — `location_id`.\n\n**Задание**\n\nСоздайте таблицу `investigations`.\n\nПоля:\n\n- `investigation_id` — целое число, первичный ключ.\n- `title` — текст, обязательное поле, название расследования.\n- `location_id` — целое число, обязательное поле, внешний ключ на `locations(location_id)`.\n- `status` — текст, обязательное поле, по умолчанию `open`.\n\n**Требования**\n\n1. Для статуса допустимы только значения `open`, `closed`, `paused`.\n2. Нельзя зарегистрировать расследование для несуществующей локации.\n3. Удаление локации, на которую ссылается расследование, должно быть запрещено с помощью `ON DELETE RESTRICT`.\n4. Ограничение допустимых статусов должно быть реализовано через `CHECK`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE investigations`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "10.3",
+              "title": "Игра престолов — журнал сражений",
+              "subject": "Игра престолов",
+              "statement": "В истории Вестероса происходит множество сражений между великими домами.\n\nНеобходимо создать таблицу, позволяющую хранить сведения об участниках сражений и их результатах.\n\nВ базе уже существует таблица `houses` с первичным ключом `house_id`.\n\n**Задание**\n\nСоздайте таблицу `battles` со следующими полями:\n\n- `battle_id` — целое число, первичный ключ.\n- `title` — текстовое обязательное поле, название сражения.\n- `attacker_house_id` — обязательное целое число, идентификатор атакующего дома.\n- `defender_house_id` — обязательное целое число, идентификатор обороняющегося дома.\n- `year` — целое число, обязательное поле, год сражения.\n- `result` — текст, обязательное поле, по умолчанию `unknown`.\n\n**Требования**\n\n1. Оба идентификатора домов должны ссылаться на `houses(house_id)`.\n2. Атакующий и обороняющийся дома не могут совпадать.\n3. Столбец `result` допускает только значения `attackers`, `defenders`, `unknown`.\n4. Для запрета сражения дома с самим собой и проверки результата используйте `CHECK`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE battles`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Заполняем связанную базу",
+          "tasks": [
+            {
+              "id": "11.1",
+              "title": "Формула-1 — вносим результаты учебной гонки",
+              "subject": "Формула-1",
+              "statement": "Гонка Формулы-1 завершилась. Необходимо внести её результаты в базу данных.\n\nВ базе существуют таблицы `races`, `drivers` и `race_results`.\n\nТаблица `race_results` пока пуста.\n\n**Задание**\n\nДобавьте результаты учебной гонки с идентификатором `1`:\n\n| race_id | driver_id | position | points |\n|---|---|---|---|\n| 1 | 1 | 1 | 25 |\n| 1 | 3 | 2 | 18 |\n| 1 | 4 | 3 | 15 |\n\n**Требования**\n\n1. Используйте одну команду `INSERT` с несколькими строками.\n2. Укажите названия столбцов явно.\n3. Не изменяйте данные других таблиц.\n4. Все результаты должны соответствовать существующим гонщикам и гонке.\n\n**Что отправить:** одну многострочную SQL-команду `INSERT`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "11.2",
+              "title": "Очень странные дела — регистрируем расследования",
+              "subject": "Очень странные дела",
+              "statement": "В Хоукинсе начаты два новых расследования.\n\nВ базе уже существуют таблицы `locations` и `investigations`.\n\nТаблица `investigations` пуста.\n\n**Задание**\n\nДобавьте следующие записи:\n\n| investigation_id | title | location_id | status |\n|---|---|---|---|\n| 1 | Сигнал из лаборатории | 2 | open |\n| 2 | Следы в лесу | 4 | paused |\n\n**Требования**\n\n1. Используйте одну команду `INSERT` с двумя наборами значений.\n2. Сохраните названия расследований в точности как указано.\n3. Укажите идентификаторы существующих локаций.\n4. Не изменяйте справочник `locations`.\n\n**Что отправить:** одну SQL-команду `INSERT`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "11.3",
+              "title": "Игра престолов — записываем учебные сражения",
+              "subject": "Игра престолов",
+              "statement": "В базе данных Вестероса уже существуют таблицы `houses` и `battles`.\n\nНеобходимо добавить информацию о двух учебных сражениях.\n\n**Задание**\n\nВнесите следующие данные:\n\n| Поле | Сражение 1 | Сражение 2 |\n|---|---|---|\n| `battle_id` | 1 | 2 |\n| `title` | Битва за Переправу | Оборона Северной башни |\n| `attacker_house_id` | 1 | 2 |\n| `defender_house_id` | 2 | 1 |\n| `year` | 301 | 302 |\n| `result` | unknown | defenders |\n\n**Требования**\n\n1. Используйте одну команду `INSERT`, добавляющую обе записи.\n2. Укажите все необходимые столбцы и их значения.\n3. Убедитесь, что атакующие и обороняющиеся дома различаются.\n4. Не изменяйте сведения о домах и существующих сражениях.\n\n**Что отправить:** одну SQL-команду `INSERT`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "title": "Мини-проект: заказы на крафт",
+          "tasks": [
+            {
+              "id": "12.1",
+              "title": "Minecraft — создаём таблицу заказов на крафт",
+              "subject": "Minecraft",
+              "statement": "Игроки Minecraft могут создавать предметы по рецептам. Чтобы управлять процессом изготовления, необходимо разработать систему заказов на крафт.\n\nВ базе уже существуют таблицы:\n\n- `players` — игроки;\n- `items` — предметы;\n- `recipes` — рецепты крафта.\n\nКаждый заказ должен принадлежать определённому игроку и ссылаться на конкретный рецепт.\n\n**Задание**\n\nСоздайте таблицу `craft_orders` со следующими полями:\n\n- `order_id` — целое число, первичный ключ.\n- `player_id` — обязательное целое число, внешний ключ на `players(player_id)`.\n- `recipe_id` — обязательное целое число, внешний ключ на `recipes(recipe_id)`.\n- `quantity` — обязательное целое число, по умолчанию 1.\n- `status` — обязательное текстовое поле, по умолчанию `planned`.\n\n**Требования**\n\n1. Количество создаваемых предметов должно быть строго положительным.\n2. Статус заказа может принимать только значения `planned`, `completed`, `cancelled`.\n3. Нельзя создать заказ для несуществующего игрока или рецепта.\n4. Для проверки допустимых значений используйте `CHECK`.\n\n**Что отправить:** одну SQL-команду `CREATE TABLE craft_orders`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "12.2",
+              "title": "Minecraft — формируем очередь заказов",
+              "subject": "Minecraft",
+              "statement": "Таблица `craft_orders` создана. Теперь необходимо добавить первые заказы игроков на изготовление предметов.\n\nВ базе существуют таблицы `players`, `items`, `recipes`, `craft_orders`.\n\nТаблица `craft_orders` пока пуста.\n\n**Задание**\n\nДобавьте три заказа:\n\n| order_id | player_id | recipe_id | quantity | status |\n|---|---|---|---|---|\n| 10 | 1 | 1 | 2 | planned |\n| 11 | 2 | 2 | 1 | planned |\n| 12 | 1 | 3 | 1 | cancelled |\n\n**Требования**\n\n1. Все три заказа должны быть добавлены одной командой `INSERT`.\n2. Сохраните все идентификаторы, количества и статусы из таблицы.\n3. Не создавайте дополнительные заказы.\n4. Не изменяйте таблицы игроков и рецептов.\n\n**Что отправить:** одну SQL-команду `INSERT`.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            },
+            {
+              "id": "12.3",
+              "title": "Minecraft — завершаем очередь заказов",
+              "subject": "Minecraft",
+              "statement": "Игроки Minecraft начали выполнять заказы на крафт.\n\nВ таблице `craft_orders` уже находятся записи:\n\n| order_id | player_id | recipe_id | quantity | status |\n|---|---|---|---|---|\n| 10 | 1 | 1 | 2 | planned |\n| 11 | 2 | 2 | 1 | planned |\n| 12 | 1 | 3 | 1 | cancelled |\n\nПоступили новые требования:\n\n- Заказ № 10 успешно выполнен.\n- Заказ № 12 отменён окончательно и должен быть удалён из очереди.\n- Заказ № 11 остаётся без изменений.\n\n**Задание**\n\nНапишите SQL-команды, которые:\n\n1. Изменят статус заказа `10` на `completed`.\n2. Удалят из таблицы заказ `12`.\n3. Сохранят заказ `11` и остальные существующие записи без изменений.\n\n**Требования**\n\nИспользуйте две команды: `UPDATE` и `DELETE`. Не пересоздавайте таблицу и не удаляйте все строки перед повторным добавлением.\n\n**Что отправить:** две SQL-команды, разделённые точкой с запятой.",
+              "requirements": [],
+              "status": "condition",
+              "missing": [
+                "initial_sql",
+                "reference_sql",
+                "python_checker"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "title": "Итоговое тестирование",
+    "questions_count": 16,
+    "points_per_question": 1,
+    "passing_score": 12,
+    "max_score": 16,
+    "question_type": "single_choice",
+    "questions": [
+      {
+        "number": 1,
+        "title": "Формула-1 — ограничение уникальности",
+        "question": "В таблице `seasons` уже есть первичный ключ `season_id`. Как правильно объявить столбец `year`, если год сезона должен быть обязательным и не должен повторяться?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`year INTEGER`",
+            "correct": false,
+            "feedback": "Указывает только тип данных. Значение года может отсутствовать или повторяться."
+          },
+          {
+            "label": "Б",
+            "text": "`year INTEGER NOT NULL`",
+            "correct": false,
+            "feedback": "Запрещает значение NULL, но не предотвращает повторение одного года в нескольких записях."
+          },
+          {
+            "label": "В",
+            "text": "`year INTEGER NOT NULL UNIQUE`",
+            "correct": true,
+            "feedback": "NOT NULL запрещает отсутствие года, а UNIQUE не позволяет сохранять повторяющиеся значения."
+          },
+          {
+            "label": "Г",
+            "text": "`year INTEGER UNIQUE`",
+            "correct": false,
+            "feedback": "Обеспечивает уникальность ненулевых значений, но допускает NULL. Для обязательного поля требуется ещё NOT NULL."
+          }
+        ],
+        "correct_option": "В",
+        "explanation": "NOT NULL запрещает отсутствие года, UNIQUE — повторение.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 2,
+        "title": "Minecraft — значение по умолчанию",
+        "question": "Таблица `items` содержит столбец:\n\n`max_stack INTEGER NOT NULL DEFAULT 64`\n\nЧто будет сохранено в `max_stack`, если при добавлении нового предмета этот столбец не указан в команде `INSERT`?",
+        "options": [
+          {
+            "label": "А",
+            "text": "64",
+            "correct": true,
+            "feedback": "Если столбец не указан при добавлении записи, SQLite автоматически подставит значение DEFAULT 64."
+          },
+          {
+            "label": "Б",
+            "text": "`NULL`",
+            "correct": false,
+            "feedback": "Значение NULL не будет использовано, поскольку для столбца установлено значение по умолчанию 64."
+          },
+          {
+            "label": "В",
+            "text": "0",
+            "correct": false,
+            "feedback": "SQLite не устанавливает ноль автоматически. Будет использовано значение, указанное после DEFAULT."
+          },
+          {
+            "label": "Г",
+            "text": "Возникнет ошибка.",
+            "correct": false,
+            "feedback": "Ошибка не возникнет: благодаря DEFAULT 64 SQLite самостоятельно заполнит пропущенный столбец."
+          }
+        ],
+        "correct_option": "А",
+        "explanation": "Используется DEFAULT 64.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 3,
+        "title": "SQLite — внешние ключи",
+        "question": "В таблице `drivers` внешний ключ `team_id` ссылается на `teams(team_id)`. Какую команду следует выполнить в соединении SQLite, чтобы включить проверку внешних ключей?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`PRAGMA table_info(drivers);`",
+            "correct": false,
+            "feedback": "Команда показывает структуру столбцов таблицы, но не включает проверку внешних ключей."
+          },
+          {
+            "label": "Б",
+            "text": "`PRAGMA foreign_keys = ON;`",
+            "correct": true,
+            "feedback": "Включает контроль внешних ключей для текущего соединения SQLite."
+          },
+          {
+            "label": "В",
+            "text": "`PRAGMA foreign_key_check;`",
+            "correct": false,
+            "feedback": "Проверяет существующие нарушения внешних ключей, но не включает их автоматический контроль."
+          },
+          {
+            "label": "Г",
+            "text": "`PRAGMA foreign_keys = OFF;`",
+            "correct": false,
+            "feedback": "Наоборот, отключает проверку внешних ключей, позволяя создавать некорректные связи."
+          }
+        ],
+        "correct_option": "Б",
+        "explanation": "PRAGMA foreign_keys = ON включает контроль внешних ключей.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 4,
+        "title": "Minecraft — составной первичный ключ",
+        "question": "В таблице `recipe_ingredients` хранятся ингредиенты рецептов: `recipe_id`, `item_id`, `quantity`.\n\nКакое ограничение запретит повторное добавление одного предмета в один рецепт, сохранив возможность использовать предмет в разных рецептах?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`PRIMARY KEY (recipe_id)`",
+            "correct": false,
+            "feedback": "Запрещает повторение рецепта, поэтому в одном рецепте нельзя будет хранить несколько ингредиентов."
+          },
+          {
+            "label": "Б",
+            "text": "`PRIMARY KEY (item_id)`",
+            "correct": false,
+            "feedback": "Запрещает повторение предмета во всей таблице, хотя один предмет может использоваться в разных рецептах."
+          },
+          {
+            "label": "В",
+            "text": "`UNIQUE (recipe_id)`",
+            "correct": false,
+            "feedback": "Обеспечивает уникальность идентификатора рецепта, но не позволяет добавить к нему несколько ингредиентов."
+          },
+          {
+            "label": "Г",
+            "text": "`PRIMARY KEY (recipe_id, item_id)`",
+            "correct": true,
+            "feedback": "Обеспечивает уникальность пары «рецепт — предмет», позволяя одному рецепту содержать разные ингредиенты."
+          }
+        ],
+        "correct_option": "Г",
+        "explanation": "Ключ должен состоять из двух идентификаторов.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 5,
+        "title": "Очень странные дела — продолжительность",
+        "question": "Для столбца `duration_min` установлено ограничение:\n\n`CHECK (duration_min BETWEEN 1 AND 180)`\n\nКакое из перечисленных значений допустимо?",
+        "options": [
+          {
+            "label": "А",
+            "text": "0",
+            "correct": false,
+            "feedback": "Ноль находится ниже допустимой границы. CHECK разрешает продолжительность от 1 до 180 минут."
+          },
+          {
+            "label": "Б",
+            "text": "180",
+            "correct": true,
+            "feedback": "Оператор BETWEEN включает обе границы диапазона, поэтому значение 180 допустимо."
+          },
+          {
+            "label": "В",
+            "text": "181",
+            "correct": false,
+            "feedback": "Превышает максимальную продолжительность 180 минут и нарушает ограничение CHECK."
+          },
+          {
+            "label": "Г",
+            "text": "-1",
+            "correct": false,
+            "feedback": "Отрицательная продолжительность находится за пределами разрешённого диапазона."
+          }
+        ],
+        "correct_option": "Б",
+        "explanation": "BETWEEN включает границы.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 6,
+        "title": "Minecraft — CHECK и NULL",
+        "question": "Столбец объявлен следующим образом:\n\n`quantity INTEGER CHECK (quantity > 0)`\n\nОграничения `NOT NULL` нет. Что произойдёт при попытке записать в `quantity` значение `NULL`?",
+        "options": [
+          {
+            "label": "А",
+            "text": "SQLite отклонит запись из-за `CHECK`.",
+            "correct": false,
+            "feedback": "В SQLite проверка CHECK отклоняет значение, если выражение равно нулю. Результат NULL не считается нарушением."
+          },
+          {
+            "label": "Б",
+            "text": "SQLite автоматически заменит `NULL` на 0.",
+            "correct": false,
+            "feedback": "SQLite не заменяет NULL нулём автоматически. Для подстановки значений необходимы соответствующие правила."
+          },
+          {
+            "label": "В",
+            "text": "SQLite разрешит запись `NULL`.",
+            "correct": true,
+            "feedback": "Ограничение CHECK (quantity > 0) не запрещает NULL. Для обязательного заполнения столбца необходимо добавить NOT NULL."
+          },
+          {
+            "label": "Г",
+            "text": "SQLite автоматически заменит `NULL` на 1.",
+            "correct": false,
+            "feedback": "Значение по умолчанию не задано. Кроме того, DEFAULT не заменяет явно переданный NULL."
+          }
+        ],
+        "correct_option": "В",
+        "explanation": "CHECK не отклоняет NULL; необходим NOT NULL.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 7,
+        "title": "Minecraft — поиск нарушенных связей",
+        "question": "В таблице `inventories` обнаружены записи, ссылающиеся на несуществующих игроков или предметы. Какую команду SQLite следует использовать для получения отчёта о нарушениях внешних ключей?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`PRAGMA foreign_key_check;`",
+            "correct": true,
+            "feedback": "Команда проверяет нарушения внешних ключей и выводит информацию о проблемных связях."
+          },
+          {
+            "label": "Б",
+            "text": "`PRAGMA table_info(inventories);`",
+            "correct": false,
+            "feedback": "Показывает сведения о столбцах таблицы, но не проверяет корректность ссылок на другие таблицы."
+          },
+          {
+            "label": "В",
+            "text": "`PRAGMA foreign_keys = ON;`",
+            "correct": false,
+            "feedback": "Включает контроль внешних ключей для последующих операций, но не формирует отчёт о существующих нарушениях."
+          },
+          {
+            "label": "Г",
+            "text": "`PRAGMA integrity_check;`",
+            "correct": false,
+            "feedback": "Проверяет целостность структуры базы данных, но не выполняет проверку нарушений внешних ключей. Для них существует отдельная команда."
+          }
+        ],
+        "correct_option": "А",
+        "explanation": "foreign_key_check выводит нарушения.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 8,
+        "title": "Minecraft — ON DELETE RESTRICT",
+        "question": "В таблице `inventories` внешний ключ `item_id` ссылается на `items(item_id)` с действием `ON DELETE RESTRICT`. Проверка внешних ключей включена.\n\nЧто произойдёт при попытке удалить предмет, который присутствует хотя бы в одном инвентаре?",
+        "options": [
+          {
+            "label": "А",
+            "text": "Предмет и все связанные записи инвентаря будут удалены.",
+            "correct": false,
+            "feedback": "Такое поведение соответствует ON DELETE CASCADE, а не RESTRICT."
+          },
+          {
+            "label": "Б",
+            "text": "В связанных записях `item_id` станет равным `NULL`.",
+            "correct": false,
+            "feedback": "Так работает ON DELETE SET NULL, если это допускается структурой таблицы."
+          },
+          {
+            "label": "В",
+            "text": "Предмет удалится, а записи инвентаря сохранят старый идентификатор.",
+            "correct": false,
+            "feedback": "При включённой проверке внешних ключей RESTRICT не допускает появления таких нарушенных связей."
+          },
+          {
+            "label": "Г",
+            "text": "SQLite отклонит удаление из-за ограничения внешнего ключа.",
+            "correct": true,
+            "feedback": "ON DELETE RESTRICT запрещает удалять родительскую запись, пока существуют связанные с ней дочерние записи."
+          }
+        ],
+        "correct_option": "Г",
+        "explanation": "RESTRICT запрещает удаление родителя при дочерних ссылках.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 9,
+        "title": "Формула-1 — несколько записей",
+        "question": "Какой запрос SQLite корректно добавит две команды в таблицу `teams(team_id, name)` одним оператором?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`INSERT INTO teams (team_id, name) VALUES (1, 'Ferrari'); (2, 'McLaren');`",
+            "correct": false,
+            "feedback": "Точка с запятой завершает SQL-команду. Вторая группа значений останется без оператора INSERT."
+          },
+          {
+            "label": "Б",
+            "text": "`INSERT teams (team_id, name) VALUES (1, 'Ferrari'), (2, 'McLaren');`",
+            "correct": false,
+            "feedback": "В SQLite после INSERT необходимо использовать ключевое слово INTO."
+          },
+          {
+            "label": "В",
+            "text": "`INSERT INTO teams (team_id, name) VALUES (1, 'Ferrari'), (2, 'McLaren');`",
+            "correct": true,
+            "feedback": "Несколько записей добавляются одной командой INSERT, а группы значений разделяются запятыми."
+          },
+          {
+            "label": "Г",
+            "text": "`INSERT INTO teams (team_id, name) VALUE (1, 'Ferrari'), (2, 'McLaren');`",
+            "correct": false,
+            "feedback": "В SQLite для перечисления добавляемых значений используется ключевое слово VALUES, а не VALUE."
+          }
+        ],
+        "correct_option": "В",
+        "explanation": "Несколько строк перечисляют после VALUES через запятую.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 10,
+        "title": "Minecraft — UPDATE",
+        "question": "Игрок Steve (`player_id = 1`) получил пять палок (`item_id = 2`). Нужно увеличить текущее количество на 5, независимо от того, сколько палок уже находится в инвентаре.\n\nКакой запрос правильный?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`UPDATE inventories SET quantity = 12 WHERE player_id = 1 AND item_id = 2;`",
+            "correct": false,
+            "feedback": "Устанавливает фиксированное количество. По условию нужно прибавить 5 к текущему значению, которое может измениться."
+          },
+          {
+            "label": "Б",
+            "text": "`UPDATE inventories SET quantity = quantity + 5 WHERE player_id = 1 AND item_id = 2;`",
+            "correct": true,
+            "feedback": "Увеличивает текущее количество на 5 и изменяет только нужную запись конкретного игрока и предмета."
+          },
+          {
+            "label": "В",
+            "text": "`UPDATE inventories SET quantity = quantity + 5 WHERE player_id = 1;`",
+            "correct": false,
+            "feedback": "Увеличит количество всех предметов игрока, а не только палок."
+          },
+          {
+            "label": "Г",
+            "text": "`UPDATE inventories SET quantity = quantity + 5 WHERE item_id = 2;`",
+            "correct": false,
+            "feedback": "Увеличит количество палок у всех игроков, у которых есть этот предмет."
+          }
+        ],
+        "correct_option": "Б",
+        "explanation": "Количество вычисляется через quantity + 5 и два условия WHERE.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 11,
+        "title": "Игра престолов — DELETE",
+        "question": "Из таблицы `alliances(character_id, house_id, joined_year)` необходимо удалить только союз персонажа `6` с домом `4`.\n\nКакой запрос позволит выполнить это требование?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`DELETE FROM alliances WHERE character_id = 6 AND house_id = 4;`",
+            "correct": true,
+            "feedback": "Оператор AND позволяет удалить только запись, соответствующую одновременно двум заданным идентификаторам."
+          },
+          {
+            "label": "Б",
+            "text": "`DELETE FROM alliances WHERE character_id = 6 OR house_id = 4;`",
+            "correct": false,
+            "feedback": "Оператор OR удалит все союзы персонажа 6, а также все союзы с домом 4."
+          },
+          {
+            "label": "В",
+            "text": "`DELETE FROM alliances WHERE character_id = 6;`",
+            "correct": false,
+            "feedback": "Удалит все союзы указанного персонажа, а не только союз с определённым домом."
+          },
+          {
+            "label": "Г",
+            "text": "`DELETE FROM alliances;`",
+            "correct": false,
+            "feedback": "Без условия WHERE команда удалит все записи таблицы alliances."
+          }
+        ],
+        "correct_option": "А",
+        "explanation": "Нужны оба условия с AND.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 12,
+        "title": "Minecraft — UPSERT",
+        "question": "Таблица `inventories` имеет составной первичный ключ `(player_id, item_id)`.\n\nУ игрока с `player_id = 1` уже есть 7 предметов с `item_id = 2`. Нужно добавить ещё 5. Если такой строки ещё нет, она должна создаваться с количеством 5.\n\nКакой вариант корректно реализует требуемый UPSERT в SQLite?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`INSERT INTO inventories VALUES (1, 2, 5) ON CONFLICT DO NOTHING;`",
+            "correct": false,
+            "feedback": "При существующей записи команда ничего не изменит. Количество палок останется прежним."
+          },
+          {
+            "label": "Б",
+            "text": "`INSERT OR REPLACE INTO inventories VALUES (1, 2, 5);`",
+            "correct": false,
+            "feedback": "Заменит существующую запись новой, установив количество 5 вместо увеличения текущего количества."
+          },
+          {
+            "label": "В",
+            "text": "`INSERT INTO inventories VALUES (1, 2, 5) ON DUPLICATE KEY UPDATE quantity = quantity + 5;`",
+            "correct": false,
+            "feedback": "Это синтаксис MySQL. В SQLite для обновления при конфликте используется ON CONFLICT ... DO UPDATE."
+          },
+          {
+            "label": "Г",
+            "text": "`INSERT INTO inventories VALUES (1, 2, 5) ON CONFLICT(player_id, item_id) DO UPDATE SET quantity = quantity + excluded.quantity;`",
+            "correct": true,
+            "feedback": "При конфликте составного ключа SQLite прибавит новое количество к существующему. Если конфликта нет, создаст запись."
+          }
+        ],
+        "correct_option": "Г",
+        "explanation": "ON CONFLICT ... DO UPDATE и excluded.quantity позволяют прибавить значение.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 13,
+        "title": "Формула-1 — UNIQUE",
+        "question": "В таблице `race_results` объявлено ограничение:\n\n`UNIQUE (race_id, position)`\n\nКакое правило оно обеспечивает?",
+        "options": [
+          {
+            "label": "А",
+            "text": "В рамках одной гонки два гонщика не могут занять одинаковую позицию, но в разных гонках одинаковые позиции допустимы.",
+            "correct": true,
+            "feedback": "Ограничение UNIQUE (race_id, position) обеспечивает уникальность комбинации идентификатора гонки и позиции."
+          },
+          {
+            "label": "Б",
+            "text": "Каждая позиция может встречаться только один раз во всей таблице.",
+            "correct": false,
+            "feedback": "Это соответствовало бы ограничению UNIQUE (position). В разных гонках одинаковые позиции допустимы."
+          },
+          {
+            "label": "В",
+            "text": "В каждой гонке может быть только один участник.",
+            "correct": false,
+            "feedback": "Составное ограничение разрешает множество участников одной гонки, если их позиции различаются."
+          },
+          {
+            "label": "Г",
+            "text": "Один гонщик может иметь только один результат во всей таблице.",
+            "correct": false,
+            "feedback": "Данное ограничение не проверяет уникальность driver_id. Оно контролирует только пару race_id и position."
+          }
+        ],
+        "correct_option": "А",
+        "explanation": "Уникальность применяется к сочетанию race_id и position.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 14,
+        "title": "Игра престолов — CHECK",
+        "question": "В таблице `battles` есть обязательные столбцы `attacker_house_id` и `defender_house_id`.\n\nКакое ограничение не позволит зарегистрировать сражение дома против самого себя?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`CHECK (attacker_house_id > 0)`",
+            "correct": false,
+            "feedback": "Проверяет только положительность идентификатора атакующего дома, но не сравнивает его с обороняющимся."
+          },
+          {
+            "label": "Б",
+            "text": "`UNIQUE (attacker_house_id, defender_house_id)`",
+            "correct": false,
+            "feedback": "Запрещает повторение одинаковой пары в разных записях, но не запрещает указать один дом с обеих сторон сражения."
+          },
+          {
+            "label": "В",
+            "text": "`CHECK (attacker_house_id = defender_house_id)`",
+            "correct": false,
+            "feedback": "Наоборот, требует, чтобы идентификаторы домов совпадали, что противоречит условию задачи."
+          },
+          {
+            "label": "Г",
+            "text": "`CHECK (attacker_house_id <> defender_house_id)`",
+            "correct": true,
+            "feedback": "Оператор <> означает «не равно» и запрещает сражение дома против самого себя."
+          }
+        ],
+        "correct_option": "Г",
+        "explanation": "Оператор <> проверяет неравенство.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 15,
+        "title": "Очень странные дела — CASCADE",
+        "question": "В таблице `appearances` внешний ключ `episode_id` ссылается на `episodes(episode_id)` с действием `ON DELETE CASCADE`. Проверка внешних ключей включена.\n\nЧто произойдёт при удалении эпизода, для которого существуют записи о появлении персонажей?",
+        "options": [
+          {
+            "label": "А",
+            "text": "Эпизод нельзя удалить, пока существуют связанные записи.",
+            "correct": false,
+            "feedback": "Это соответствует ограничивающему поведению внешнего ключа, например ON DELETE RESTRICT."
+          },
+          {
+            "label": "Б",
+            "text": "Эпизод и связанные с ним записи из `appearances` удалятся, но сами персонажи останутся.",
+            "correct": true,
+            "feedback": "ON DELETE CASCADE автоматически удаляет дочерние записи из appearances, но не затрагивает сами записи персонажей."
+          },
+          {
+            "label": "В",
+            "text": "Удалится только эпизод, а записи о появлениях сохранятся без изменений.",
+            "correct": false,
+            "feedback": "Так возникли бы ссылки на несуществующий эпизод. CASCADE автоматически удаляет связанные записи."
+          },
+          {
+            "label": "Г",
+            "text": "Удалятся эпизод, связанные появления и сами персонажи из `characters`.",
+            "correct": false,
+            "feedback": "Каскадное удаление действует от родительской записи к дочерним. Оно не удаляет персонажей, на которых ссылается таблица появлений."
+          }
+        ],
+        "correct_option": "Б",
+        "explanation": "Каскад удаляет дочерние появления, но не персонажей.",
+        "question_text_source": "original_conversation_final_test"
+      },
+      {
+        "number": 16,
+        "title": "Minecraft — очередь заказов",
+        "question": "В таблице `craft_orders` существуют заказы с идентификаторами `10`, `11` и `12`.\n\nНеобходимо изменить статус заказа `10` на `completed`, полностью удалить заказ `12` и сохранить заказ `11` без изменений.\n\nКакой вариант SQL выполняет эти требования?",
+        "options": [
+          {
+            "label": "А",
+            "text": "`UPDATE craft_orders SET status = 'completed' WHERE order_id IN (10, 11); DELETE FROM craft_orders WHERE order_id = 12;`",
+            "correct": false,
+            "feedback": "Заказ 11 должен остаться без изменений. Использование IN (10, 11) нарушает это требование."
+          },
+          {
+            "label": "Б",
+            "text": "`DELETE FROM craft_orders WHERE order_id = 10; UPDATE craft_orders SET status = 'completed' WHERE order_id = 12;`",
+            "correct": false,
+            "feedback": "Действия перепутаны: заказ 10 нужно завершить, а заказ 12 — удалить."
+          },
+          {
+            "label": "В",
+            "text": "`UPDATE craft_orders SET status = 'completed' WHERE order_id = 10; DELETE FROM craft_orders WHERE order_id = 12;`",
+            "correct": true,
+            "feedback": "UPDATE изменяет статус нужного заказа, а DELETE удаляет только отменённый заказ. Заказ 11 сохраняется."
+          },
+          {
+            "label": "Г",
+            "text": "`UPDATE craft_orders SET status = 'completed' WHERE order_id = 10; DELETE FROM craft_orders WHERE order_id IN (11, 12);`",
+            "correct": false,
+            "feedback": "Заказ 11 должен остаться в базе. Условие IN (11, 12) удалит лишнюю запись."
+          }
+        ],
+        "correct_option": "В",
+        "explanation": "UPDATE затрагивает 10, DELETE затрагивает 12, 11 не меняется.",
+        "question_text_source": "original_conversation_final_test"
+      }
+    ],
+    "completion_key": "SQL-FINAL-1FFF-1792"
+  }
+}
